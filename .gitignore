@@ -1,0 +1,7 @@
+# Ignorar archivos pesados de ANSYS y basura de MATLAB
+*.cas
+*.dat
+*.msh
+*.trn
+*.bak
+*.asv
