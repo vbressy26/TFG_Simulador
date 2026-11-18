@@ -1,0 +1,65 @@
+﻿# 
+# This file contains the parameter values of the Design Points successfully updated by Ansys Workbench.
+# Project name: segundaPrueba
+# Creation date: 11/12/2026 18:00:48
+# 
+# 11/12/2026 18:00:48
+# The parameters defined in the project are:
+# ,P1 - velocidad_entrada [m s^-1],P2 - drag-coef-op,P3 - drag-force-op [N],P4 - lift-coef-op,P5 - lift-force-op [N]
+# 
+# The following header line defines the name of the columns by reference to the parameters.
+Name,P1,P2,P3,P4,P5
+DP 0,1,52.097909,31.90997,272.08114,166.6497
+DP 1,0.5,13.641688,8.3555339,67.141314,41.124055
+DP 2,1.5,115.78553,70.918635,613.12754,375.54062
+# 
+# A non parametric change occurred and invalidated design point results.
+# 11/12/2026 18:42:19
+# 
+DP 0,1,52.097909,31.90997,272.08114,166.6497
+DP 1,0.5,13.641688,8.3555339,67.141314,41.124055
+DP 2,1.5,115.78553,70.918635,613.12754,375.54062
+# 
+# A non parametric change occurred and invalidated design point results.
+# 11/12/2026 19:28:44
+# 
+# 
+# 11/12/2026 19:35:13
+# Parameters have been added and/or removed. The parameters now defined in the project are:
+# ,P1 - velocidad_entrada [m s^-1],P2 - drag-coef-op,P3 - drag-force-op [N],P4 - lift-coef-op,P5 - lift-force-op [N],P6 - Cd_corregido,P7 - CI_corregido
+# 
+# The following header line defines the name of the columns by reference to the parameters.
+Name,P1,P2,P3,P4,P5,P6,P7
+DP 0,1,0.063943219,31.907666,0.33394986,166.64098,0.063943218436873742,0.33394985971943891
+DP 1,0.5,0.016759317,8.362899,0.08241079,41.122984,0.067037266533066131,0.32964315831663327
+DP 2,1.5,0.14211905,70.917406,0.75261097,375.55287,0.063164022266755729,0.3344937608550434
+# 
+# A non parametric change occurred and invalidated design point results.
+# 11/12/2026 19:59:04
+# 
+DP 1,0.5,0.067023835,8.362899,0.32957711,41.122984,0.067037266533066131,0.32964315831663327
+DP 0,1,0.063920031,31.902488,0.33387466,166.63684,0.063932841683366742,0.33394156312625251
+DP 2,1.5,0.06314883,70.914557,0.33442676,375.55289,0.063161484747272331,0.334493778668448
+DP 3,2,0.062666256,125.10691,0.33475532,668.30553,0.0626788126252505,0.33482240981963929
+DP 4,5,0.061440021,766.61787,0.33558311,4187.2383,0.061452334268537079,0.33565036472945892
+DP 5,10,0.06075289,3032.1767,0.33599562,16769.542,0.06076506412825651,0.33606296593186374
+DP 6,20,0.060210643,12020.453,0.33632472,67143.867,0.06022271042084168,0.33639211923847695
+DP 7,50,0.05960537,74372.6,0.33662257,420020.81,0.059617314629258525,0.3366900280561122
+# 
+# A non parametric change occurred and invalidated design point results.
+# 11/16/2026 18:08:38
+# 
+# 
+# 11/18/2026 17:44:42
+# Parameters have been added and/or removed. The parameters now defined in the project are:
+# ,P1 - velocidad_entrada [m s^-1],P2 - drag-coef-op,P3 - drag-force-op [N],P4 - lift-coef-op,P5 - lift-force-op [N],P6 - Cd_corregido,P7 - CI_corregido,P8 - nivel_agua [m]
+# 
+# The following header line defines the name of the columns by reference to the parameters.
+Name,P1,P2,P3,P4,P5,P6,P7,P8
+DP 0,1,0.062843867,31.365374,1.5985009,797.81179,0.062856460921843688,1.5988212224448897,1
+DP 1,0.5,0.014290479,7.1323782,1.369086,683.31083,0.057173372344689374,5.4774415230460924,1
+DP 2,1,0.060137708,30.01473,1.623121,810.09967,0.060149759519038073,1.6234462324649297,2
+DP 3,0.5,0.014876365,7.4247939,1.3951048,696.29678,0.059517385971943886,5.5815373146292586,2
+DP 4,0.5,0.015235403,7.6039899,1.4245894,711.01258,0.060953826853707413,5.6994996392785566,3
+DP 5,0,-0.0018881064,-0.94235388,1.2947862,646.22781,,,1
+DP 5,0,-0.0018881064,-0.94235388,1.2947862,646.22781,,,1

@@ -1,0 +1,335 @@
+<FluentXMLReport>
+<version>
+Fluent
+Version: 3d, dp, pbns, vof, sstkw, transient (3d, double precision, pressure-based, VOF, SST k-omega, transient)
+Release: 26.1.0
+Title: 
+</version>
+
+<Models>
+
+Models
+------
+
+   Model                        Settings                       
+   ---------------------------------------------------------
+   Space                        3D                             
+   Time                         Unsteady, 1st-Order Implicit   
+   Viscous                      SST k-omega turbulence model   
+   Heat Transfer                Disabled                       
+   Solidification and Melting   Disabled                       
+   Species                      Disabled                       
+   Coupled Dispersed Phase      Disabled                       
+   NOx Pollutants               Disabled                       
+   SOx Pollutants               Disabled                       
+   Soot                         Disabled                       
+   Mercury Pollutants           Disabled                       
+   Structure                    Disabled                       
+   Acoustics                    Disabled                       
+   Eulerian Wall Film           Disabled                       
+   Potential/Electrochemistry   Disabled                       
+   Multiphase                   Volume of Fluid                
+
+</Models>
+
+<MaterialProperties>
+Material Properties
+-------------------
+
+   Material: water-liquid (fluid)
+
+      Property    Units      Method     Value(s)   
+      ------------------------------------------
+      Density     kg/m^3     constant   998.2      
+      Viscosity   kg/(m s)   constant   0.001003   
+
+   Material: air (fluid)
+
+      Property    Units      Method     Value(s)     
+      --------------------------------------------
+      Density     kg/m^3     constant   1.225        
+      Viscosity   kg/(m s)   constant   1.7894e-05   
+
+   Material: aluminum (solid)
+
+      Property   Units    Method     Value(s)   
+      ---------------------------------------
+      Density    kg/m^3   constant   2719       
+
+</MaterialProperties>
+
+<CellZoneConditions>
+Cell Zone Conditions
+--------------------
+
+   Zones
+
+      name                            id   type    material       
+      ---------------------------------------------------------
+      enclosure_enclosure (mixture)   3    fluid   air            
+      enclosure_enclosure (phase-1)   3    fluid   air            
+      enclosure_enclosure (phase-2)   3    fluid   water-liquid   
+
+   Setup Conditions
+
+      enclosure_enclosure (mixture)
+
+         Condition       Value   
+         ---------------------
+         Frame Motion?   no      
+         Mesh Motion?    no      
+
+      enclosure_enclosure (phase-1)
+
+         Condition   Value   
+         -----------------
+
+      enclosure_enclosure (phase-2)
+
+         Condition   Value   
+         -----------------
+
+</CellZoneConditions>
+
+<BoundaryConditions>
+Boundary Conditions
+-------------------
+
+   Zones
+
+      name                          id   type              
+      --------------------------------------------------
+      de______851_fluid (mixture)   6    wall              
+      de______851_fluid (phase-1)   6    wall              
+      de______851_fluid (phase-2)   6    wall              
+      de______837_fluid (mixture)   7    wall              
+      de______837_fluid (phase-1)   7    wall              
+      de______837_fluid (phase-2)   7    wall              
+      de______823_fluid (mixture)   8    wall              
+      de______823_fluid (phase-1)   8    wall              
+      de______823_fluid (phase-2)   8    wall              
+      de______815_fluid (mixture)   9    wall              
+      de______815_fluid (phase-1)   9    wall              
+      de______815_fluid (phase-2)   9    wall              
+      inlet (mixture)               26   velocity-inlet    
+      inlet (phase-1)               26   velocity-inlet    
+      inlet (phase-2)               26   velocity-inlet    
+      outlet (mixture)              10   pressure-outlet   
+      outlet (phase-1)              10   pressure-outlet   
+      outlet (phase-2)              10   pressure-outlet   
+      walls (mixture)               11   wall              
+      walls (phase-1)               11   wall              
+      walls (phase-2)               11   wall              
+
+   Setup Conditions
+
+      de______851_fluid (mixture)
+
+         Condition                  Value             
+         ------------------------------------------
+         Wall Motion                Stationary Wall   
+         Shear Boundary Condition   No Slip           
+         Wall Surface Roughness     Standard          
+
+      de______851_fluid (phase-1)
+
+         Condition   Value   
+         -----------------
+
+      de______851_fluid (phase-2)
+
+         Condition   Value   
+         -----------------
+
+      de______837_fluid (mixture)
+
+         Condition                  Value             
+         ------------------------------------------
+         Wall Motion                Stationary Wall   
+         Shear Boundary Condition   No Slip           
+         Wall Surface Roughness     Standard          
+
+      de______837_fluid (phase-1)
+
+         Condition   Value   
+         -----------------
+
+      de______837_fluid (phase-2)
+
+         Condition   Value   
+         -----------------
+
+      de______823_fluid (mixture)
+
+         Condition                  Value             
+         ------------------------------------------
+         Wall Motion                Stationary Wall   
+         Shear Boundary Condition   No Slip           
+         Wall Surface Roughness     Standard          
+
+      de______823_fluid (phase-1)
+
+         Condition   Value   
+         -----------------
+
+      de______823_fluid (phase-2)
+
+         Condition   Value   
+         -----------------
+
+      de______815_fluid (mixture)
+
+         Condition                  Value             
+         ------------------------------------------
+         Wall Motion                Stationary Wall   
+         Shear Boundary Condition   No Slip           
+         Wall Surface Roughness     Standard          
+
+      de______815_fluid (phase-1)
+
+         Condition   Value   
+         -----------------
+
+      de______815_fluid (phase-2)
+
+         Condition   Value   
+         -----------------
+
+      inlet (mixture)
+
+         Condition                                Value   
+         ----------------------------------------------
+         Open Channel Wave BC                     yes     
+         Averaged Flow Velocity Magnitude [m/s]   1       
+         Wave BC Options                          None    
+         Free Surface Level [m]                   1       
+
+      inlet (phase-1)
+
+         Condition   Value   
+         -----------------
+
+      inlet (phase-2)
+
+         Condition   Value   
+         -----------------
+
+      outlet (mixture)
+
+         Condition                      Value                     
+         ------------------------------------------------------
+         Open Channel                   yes                       
+         Free Surface Level [m]         1                         
+         Bottom Level [m]               -10                       
+         Density Interpolation Method   From Free Surface Level   
+
+      outlet (phase-1)
+
+         Condition   Value   
+         -----------------
+
+      outlet (phase-2)
+
+         Condition   Value   
+         -----------------
+
+      walls (mixture)
+
+         Condition                  Value             
+         ------------------------------------------
+         Wall Motion                Stationary Wall   
+         Shear Boundary Condition   No Slip           
+         Wall Surface Roughness     Standard          
+
+      walls (phase-1)
+
+         Condition   Value   
+         -----------------
+
+      walls (phase-2)
+
+         Condition   Value   
+         -----------------
+
+</BoundaryConditions>
+
+<SolverSettings>
+Solver Settings
+---------------
+
+   Equations
+
+      Equation          Solved   
+      ------------------------
+      Flow              yes      
+      Volume Fraction   yes      
+      Turbulence        yes      
+
+   Numerics
+
+      Numeric                         Enabled   
+      ---------------------------------------
+      Absolute Velocity Formulation   yes       
+
+   Unsteady Calculation Parameters
+
+                                        
+      -------------------------------
+      Number of Time Steps       500    
+      Time Step Size [s]         0.01   
+      Max Iterations/Time Step   30     
+
+   Under-Relaxation Factors
+
+      Variable                    Relaxation Factor   
+      ---------------------------------------------
+      Density                     1                   
+      Body Forces                 1                   
+      Volume Fraction             0.5                 
+      Turbulent Kinetic Energy    0.8                 
+      Specific Dissipation Rate   0.8                 
+      Turbulent Viscosity         1                   
+      Explicit Momentum           0.75                
+      Explicit Pressure           0.75                
+
+   Linear Solver
+
+      Variable                    Solver Type   Termination Criterion   Residual Reduction Tolerance   
+      ----------------------------------------------------------------------------------------------
+      Flow                        F-Cycle       0.1                                                    
+      Volume Fraction             Flexible      0.1                     0.7                            
+      Turbulent Kinetic Energy    Flexible      0.1                     0.7                            
+      Specific Dissipation Rate   Flexible      0.1                     0.7                            
+
+   Pressure-Velocity Coupling
+
+      Parameter             Value     
+      -----------------------------
+      Type                  Coupled   
+      Flow Courant Number   200       
+
+   Discretization Scheme
+
+      Variable                    Scheme                
+      -----------------------------------------------
+      Pressure                    PRESTO!               
+      Momentum                    Second Order Upwind   
+      Volume Fraction             Compressive           
+      Turbulent Kinetic Energy    Second Order Upwind   
+      Specific Dissipation Rate   Second Order Upwind   
+
+   Solution Limits
+
+      Quantity                                 Limit    
+      -----------------------------------------------
+      Minimum Absolute Pressure [Pa]           1        
+      Maximum Absolute Pressure [Pa]           5e+10    
+      Minimum Static Temperature [K]           1        
+      Maximum Static Temperature [K]           5000     
+      Minimum Turb. Kinetic Energy [m^2/s^2]   1e-14    
+      Minimum Spec. Dissipation Rate [s^-1]    1e-20    
+      Maximum Turb. Viscosity Ratio            100000   
+
+</SolverSettings>
+
+</FluentXMLReport>

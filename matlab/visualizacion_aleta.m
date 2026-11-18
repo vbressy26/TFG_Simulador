@@ -1,5 +1,5 @@
 % =========================================================================
-% Gemelo Digital - Análisis CFD y Visor 3D (Aleta 1 y Aleta 2)
+% Gemelo Digital - Análisis CFD y Visor 3D (Aleta 2)
 % Solucionado: Renderizado 3D estable + Mapas CFD 2D de alta calidad
 % =========================================================================
 clc; clear; close all;
@@ -15,35 +15,39 @@ colormap(ax, 'jet');
 cb = colorbar(ax, 'Visible', 'off'); 
 
 % --- 2. PANELES DE CONTROL (INTERFAZ) ---
-uicontrol('Style', 'text', 'String', 'Seleccionar Modelo:', ...
-          'Position', [880, 620, 220, 20], 'BackgroundColor', 'w', 'FontWeight', 'bold', 'FontSize', 10);
-menu_aleta = uicontrol('Style', 'popupmenu', ...
-          'String', {'Aleta 1 (NACA Base)', 'Aleta 2 (Modificada CFD)'}, ...
-          'Position', [880, 585, 220, 30], 'FontSize', 9, ...
-          'Callback', @(src, event) cambiarAleta(f, src.Value));
-
-panel_res = uipanel('Title', 'Resultados ANSYS CFD', ...
-          'Position', [0.76, 0.35, 0.21, 0.25], 'BackgroundColor', 'w', 'FontWeight', 'bold', 'FontSize', 10);
+% Mantener los resultados y los modos en paneles separados al redimensionar.
+panel_res = uipanel('Parent', f, 'Title', 'Resultados ANSYS CFD', ...
+          'Units', 'normalized', 'Position', [0.76, 0.48, 0.22, 0.44], ...
+          'BackgroundColor', 'w', 'FontWeight', 'bold', 'FontSize', 10);
 txt_resultados = uicontrol('Parent', panel_res, 'Style', 'text', 'String', '', ...
-          'Position', [10, 10, 210, 120], 'BackgroundColor', 'w', 'HorizontalAlignment', 'left', 'FontSize', 9);
+          'Units', 'normalized', 'Position', [0.05, 0.06, 0.90, 0.86], ...
+          'BackgroundColor', 'w', 'HorizontalAlignment', 'left', 'FontSize', 9);
 
-% Botones de Modo (Geometría 3D, Velocidad 2D, Presión 2D)
-uicontrol('Style', 'pushbutton', 'String', '1. Aleta Sola (3D)', ...
-          'Position', [880, 260, 220, 35], 'BackgroundColor', [0.6 0.9 0.6], 'FontWeight', 'bold', ...
+panel_modos = uipanel('Parent', f, 'Title', 'Visualización', ...
+          'Units', 'normalized', 'Position', [0.76, 0.18, 0.22, 0.26], ...
+          'BackgroundColor', 'w', 'FontWeight', 'bold', 'FontSize', 10);
+uicontrol('Parent', panel_modos, 'Style', 'pushbutton', 'String', '1. Aleta Sola (3D)', ...
+          'Units', 'normalized', 'Position', [0.06, 0.66, 0.88, 0.24], ...
+          'BackgroundColor', [0.6 0.9 0.6], 'FontWeight', 'bold', ...
           'Callback', @(src, event) dibujarEscena(f, 1));
-uicontrol('Style', 'pushbutton', 'String', '2. Campo de Velocidades', ...
-          'Position', [880, 210, 220, 35], 'BackgroundColor', [0.6 0.8 0.95], 'FontWeight', 'bold', ...
+uicontrol('Parent', panel_modos, 'Style', 'pushbutton', 'String', '2. Campo de Velocidades', ...
+          'Units', 'normalized', 'Position', [0.06, 0.36, 0.88, 0.24], ...
+          'BackgroundColor', [0.6 0.8 0.95], 'FontWeight', 'bold', ...
           'Callback', @(src, event) dibujarEscena(f, 2));
-uicontrol('Style', 'pushbutton', 'String', '3. Presión Estática', ...
-          'Position', [880, 160, 220, 35], 'BackgroundColor', [0.95 0.65 0.65], 'FontWeight', 'bold', ...
+uicontrol('Parent', panel_modos, 'Style', 'pushbutton', 'String', '3. Presión Estática', ...
+          'Units', 'normalized', 'Position', [0.06, 0.06, 0.88, 0.24], ...
+          'BackgroundColor', [0.95 0.65 0.65], 'FontWeight', 'bold', ...
           'Callback', @(src, event) dibujarEscena(f, 3));
 
-% Botones de Vistas 3D abajo
-uicontrol('Style', 'pushbutton', 'String', 'Vista Isométrica 3D', 'Position', [60, 25, 130, 30], ...
+% Botones de vistas 3D, con posiciones relativas a la ventana.
+uicontrol('Parent', f, 'Style', 'pushbutton', 'String', 'Vista Isométrica 3D', ...
+          'Units', 'normalized', 'Position', [0.06, 0.04, 0.16, 0.05], ...
           'Callback', @(s,e) cambiarVista3D(ax, 3));
-uicontrol('Style', 'pushbutton', 'String', 'Vista Lateral', 'Position', [200, 25, 130, 30], ...
+uicontrol('Parent', f, 'Style', 'pushbutton', 'String', 'Vista Lateral', ...
+          'Units', 'normalized', 'Position', [0.23, 0.04, 0.14, 0.05], ...
           'Callback', @(s,e) cambiarVista3D(ax, [0, 0]));
-uicontrol('Style', 'pushbutton', 'String', 'Vista Superior', 'Position', [340, 25, 130, 30], ...
+uicontrol('Parent', f, 'Style', 'pushbutton', 'String', 'Vista Superior', ...
+          'Units', 'normalized', 'Position', [0.38, 0.04, 0.14, 0.05], ...
           'Callback', @(s,e) cambiarVista3D(ax, [0, 90]));
 
 % Guardar objetos en la memoria de la ventana (f)
@@ -51,8 +55,9 @@ setappdata(f, 'ax', ax);
 setappdata(f, 'cb', cb);
 setappdata(f, 'txt_res', txt_resultados);
 
-% Arrancar directamente mostrando la Aleta 1 en 3D
-cambiarAleta(f, 1);
+% Cargar la Aleta 2 y sus datos desde la carpeta de este script.
+carpeta_datos = fileparts(mfilename('fullpath'));
+cargarAleta(f, carpeta_datos);
 
 % =========================================================================
 % FUNCIONES DEL PROGRAMA
@@ -63,31 +68,11 @@ function cambiarVista3D(ax, angulo)
     camlight(ax, 'headlight');
 end
 
-function cambiarAleta(f, opcion)
+function cargarAleta(f, carpeta_datos)
     txt_res = getappdata(f, 'txt_res');
-    setappdata(f, 'opcion', opcion);
-    
-    if opcion == 1
-        % Buscar el STL de la Aleta 1 con cualquiera de los nombres que tienes
-        if isfile('aleta.STL')
-            archivo_stl = 'aleta.STL';
-        elseif isfile('aleta.stl')
-            archivo_stl = 'aleta.stl';
-        else
-            archivo_stl = 'NACA 0012 Airfoil Wing.stl';
-        end
-        archivo_csv = ''; % En la Aleta 1 omitimos el CSV defectuoso
-        res_str = sprintf('Modelo: Aleta 1 (Base)\n----------------------------\nModo: Visualización 3D CAD\n(Selecciona Aleta 2 para\nver el análisis CFD)');
-    else
-        if isfile('aleta2.STL')
-            archivo_stl = 'aleta2.STL';
-        else
-            archivo_stl = 'aleta2.stl';
-        end
-        archivo_csv = 'plao_fsi_3.csv'; 
-        res_str = sprintf('Modelo: Aleta 2 (Modificada)\n----------------------------\nArrastre (Cd): 0.0765\nSustentación (Cl): 0.3084\nFuerza Drag: 38.18 N\nFuerza Lift: 153.95 N');
-    end
-    
+    archivo_stl = fullfile(carpeta_datos, 'aleta2.stl');
+    archivo_csv = fullfile(carpeta_datos, 'plao_fsi_3.csv');
+    res_str = sprintf('Modelo: Aleta 2 (Modificada)\n----------------------------\nArrastre (Cd): 0.0765\nSustentación (Cl): 0.3084\nFuerza Drag: 38.18 N\nFuerza Lift: 153.95 N');
     txt_res.String = res_str;
     
     % 1. Cargar Geometría STL
@@ -100,8 +85,8 @@ function cambiarAleta(f, opcion)
         setappdata(f, 'modelo', []);
     end
     
-    % 2. Cargar CSV (Solo para la Aleta 2)
-    if ~isempty(archivo_csv) && isfile(archivo_csv)
+    % 2. Cargar los datos CFD de la Aleta 2
+    if isfile(archivo_csv)
         datos = readmatrix(archivo_csv, 'NumHeaderLines', 1);
         X = datos(:, 2); Y = datos(:, 3); Z = datos(:, 4);
         
@@ -141,14 +126,13 @@ function cambiarAleta(f, opcion)
         setappdata(f, 'Xq', []);
     end
     
-    % Mostrar siempre la Aleta en 3D al cambiar en el desplegable
+    % Mostrar la Aleta 2 en 3D al iniciar el visor
     dibujarEscena(f, 1);
 end
 
 function dibujarEscena(f, modo)
     ax = getappdata(f, 'ax');
     cb = getappdata(f, 'cb');
-    opcion = getappdata(f, 'opcion');
     modelo = getappdata(f, 'modelo');
     Xq = getappdata(f, 'Xq');
     Yq = getappdata(f, 'Yq');
@@ -176,7 +160,7 @@ function dibujarEscena(f, modo)
             material(ax, 'dull');
             grid(ax, 'on');
             xlabel(ax, 'Eje X'); ylabel(ax, 'Eje Y'); zlabel(ax, 'Eje Z');
-            title(ax, sprintf('Modelo 3D - Aleta %d', opcion));
+            title(ax, 'Modelo 3D - Aleta 2');
             rotate3d(ax, 'on'); % Activar rotación con el ratón
         else
             title(ax, 'Error: No se encontró el archivo STL en la carpeta');
@@ -184,9 +168,9 @@ function dibujarEscena(f, modo)
         
     elseif modo == 2 || modo == 3 % --- MODOS 2 Y 3: MAPAS CFD 2D ---
         if isempty(Xq)
-            % Si estamos en la Aleta 1 (sin datos CFD), mantenemos su vista 3D y avisamos
+            % Mantener la vista 3D si faltan los datos CFD de la Aleta 2
             dibujarEscena(f, 1);
-            title(ax, 'Aleta 1: Solo modelo 3D disponible (Cambia a Aleta 2 para ver el CFD)');
+            title(ax, 'Aleta 2: No hay datos CFD disponibles');
             return;
         end
         
