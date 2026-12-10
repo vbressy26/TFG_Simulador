@@ -1,0 +1,8 @@
+# encoding: utf-8
+# 2026 R1
+SetScriptVersion(Version="26.1.174")
+system1 = GetSystem(Name="FFF")
+geometry1 = system1.GetContainer(ComponentName="Geometry")
+geometry1.Edit(IsDiscoveryGeometry=True)
+Save(Overwrite=True)
+Open(FilePath="C:/Proyectos/TFG_Simulador/ansys/NACA_0012.wbpj")
